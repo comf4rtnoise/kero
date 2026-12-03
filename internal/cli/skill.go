@@ -14,7 +14,7 @@ import (
 // installs, from this binary, so that it follows kero's updates.
 const skillGuide = `---
 name: kero
-description: Drive terminal sessions in Kero — start agents and commands in their own sessions or panes, here or on another machine, type into them, wait for them, read their screens, and report your own status. Use when running inside Kero ($KERO_PANE is set) and the user asks to create a worktree or the task needs another terminal, a long-running process, a parallel agent, or the user's attention.
+description: Drive terminal sessions in Kero — start agents and commands in their own sessions or panes, here or on another machine, type into them, wait for them, read their screens, and report your own status. Use inside Kero ($KERO_PANE is set) for worktree creation, another terminal, a long-running process, a parallel agent, or a task that needs the user's attention.
 ---
 
 # Kero
@@ -47,7 +47,9 @@ Git worktree without a Kero session.
     kero new -n api -d ~/code/app -- npm run dev
     kero split --url localhost:3000           # a browser pane, to show the user a page
 
-Choose where to start another agent by how its task relates to yours:
+If the agent needs its own checkout, use new --worktree. Otherwise, use
+split to help with the current task or new for a task the user wants to
+track separately.
 
     kero split -- claude                      # help with this task, side by side
     kero new -n review -- claude              # track a separate task in its own session
