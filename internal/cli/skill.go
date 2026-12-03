@@ -14,7 +14,7 @@ import (
 // installs, from this binary, so that it follows kero's updates.
 const skillGuide = `---
 name: kero
-description: Drive terminal sessions in Kero — start agents and commands in their own sessions or panes, here or on another machine, type into them, wait for them, read their screens, and report your own status. Use when running inside Kero ($KERO_PANE is set) and the task needs another terminal, a long-running process, a parallel agent, or the user's attention.
+description: Drive terminal sessions in Kero — start agents and commands in their own sessions or panes, here or on another machine, type into them, wait for them, read their screens, and report your own status. Use when running inside Kero ($KERO_PANE is set) and the user asks to create a worktree or the task needs another terminal, a long-running process, a parallel agent, or the user's attention.
 ---
 
 # Kero
@@ -30,18 +30,28 @@ Run a command that ends on its own (a test run, a build, a lint, git) with
 your own shell or command tool, as you would outside Kero: it needs no
 pane. Start one with kero only when it should keep running or be seen: a
 dev server or watcher, an interactive program, another agent, or output
-the user should watch. Then make it a pane of your session with split
-rather than a session of its own, and reuse what you started: restart a
-server in its pane (kero key <pane> ctrl+c, then kero send <pane> "npm run
-dev" --enter) rather than open another, and close a pane once its output
-has served.
+the user should watch. Keep helpers for the current task in panes of your
+session. Reuse what you started: restart a server in its pane (kero key
+<pane> ctrl+c, then kero send <pane> "npm run dev" --enter) rather than
+open another, and close a pane once its output has served.
+
+If the user asks for a worktree, run kero new --worktree <branch> from
+the target repository, not git worktree add followed by kero new -d.
+This opens a session without an agent; append -- claude to start one
+there. Use git worktree add instead if the user explicitly wants a plain
+Git worktree without a Kero session.
 
 ## Run something beside you
 
     kero split --down -- npm run dev          # a pane under yours; prints its id
-    kero new -n review -- claude              # a session of its own
     kero new -n api -d ~/code/app -- npm run dev
     kero split --url localhost:3000           # a browser pane, to show the user a page
+
+Choose where to start another agent by how its task relates to yours:
+
+    kero split -- claude                      # help with this task, side by side
+    kero new -n review -- claude              # track a separate task in its own session
+    kero new --worktree <branch> -- claude    # make parallel edits on a new branch in the agent's own worktree
 
 ## Drive it
 
@@ -50,7 +60,6 @@ has served.
     kero prompt <target> "run the tests"      # send + Enter, wait, print screen
     kero wait <target> [--for idle,waiting,error,exited] [--timeout 10m]
     kero wait <target> --exit                 # until its command ends; exits with its status
-    kero new --worktree <branch> -- claude    # an agent on a new branch, in a worktree of its own
     kero events [target] [--for waiting,error] [--json]
                                               # a line per change, as it happens
     kero history [query] [--json]             # agents' past conversations, to resume
