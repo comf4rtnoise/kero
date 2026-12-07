@@ -30,13 +30,13 @@ Run a command that ends on its own (a test run, a build, a lint, git) with
 your own shell or command tool, as you would outside Kero: it needs no
 pane. Start one with kero only when it should keep running or be seen: a
 dev server or watcher, an interactive program, another agent, or output
-the user should watch. Keep helpers for the current task in panes of your
-session. Reuse what you started: restart a server in its pane (kero key
-<pane> ctrl+c, then kero send <pane> "npm run dev" --enter) rather than
-open another, and close a pane once its output has served.
+the user should watch. Reuse what you started: restart a server in its
+pane (kero key <pane> ctrl+c, then kero send <pane> "npm run dev" --enter)
+rather than open another, and close a pane once its output has served.
 
 If the user asks for a worktree, run kero new --worktree <branch> from
 the target repository, not git worktree add followed by kero new -d.
+If the new branch should start at the current commit, add --base HEAD.
 This opens a session without an agent; append -- claude to start one
 there. Use git worktree add instead if the user explicitly wants a plain
 Git worktree without a Kero session.
